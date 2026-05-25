@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weddings by Frames – Ihr persönliches Angebot</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ee;
+    --warm-white: #fdfaf6;
+    --gold: #b89a6a;
+    --gold-light: #d4b896;
+    --dark: #1a1613;
+    --mid: #4a3f35;
+    --text: #2e2520;
+    --muted: #8c7d72;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 80px 40px;
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(184,154,106,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(184,154,106,0.08) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,154,106,0.06) 80px);
+  }
+
+  .logo-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s ease both;
+  }
+
+  .logo-mark::before,
+  .logo-mark::after {
+    content: '—';
+    display: inline-block;
+    margin: 0 16px;
+    opacity: 0.5;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 9vw, 110px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--warm-white);
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.3s ease both;
+    margin-bottom: 20px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.5vw, 26px);
+    color: rgba(253,250,246,0.5);
+    margin-top: 24px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.45s ease both;
+    max-width: 540px;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 48px auto 0;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  /* ─── LETTER SECTION ─── */
+  .letter {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    display: block;
+  }
+
+  .letter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.5vw, 26px);
+    line-height: 1.75;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .letter-text strong {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .letter-text em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* ─── PACKAGE SECTION ─── */
+  .package-wrap {
+    background: var(--dark);
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .package-wrap::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(ellipse, rgba(184,154,106,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .package-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .package-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .package-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.1;
+  }
+
+  .package-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 14px 32px;
+    border: 1px solid rgba(184,154,106,0.3);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+  }
+
+  .date-badge .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* ─── HIGHLIGHTS GRID ─── */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(184,154,106,0.15);
+    border: 1px solid rgba(184,154,106,0.15);
+    margin-bottom: 60px;
+  }
+
+  .highlight-item {
+    background: var(--dark);
+    padding: 44px 40px;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+
+  .highlight-item:hover {
+    background: rgba(184,154,106,0.06);
+  }
+
+  .highlight-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .highlight-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .highlight-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .highlight-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(253,250,246,0.4);
+    margin-top: 8px;
+  }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(184,154,106,0.1);
+    margin-bottom: 60px;
+  }
+
+  .service-col {
+    background: rgba(26,22,19,0.98);
+    padding: 52px 44px;
+  }
+
+  .service-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .service-col-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(184,154,106,0.25);
+  }
+
+  .service-list {
+    list-style: none;
+  }
+
+  .service-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(184,154,106,0.08);
+    font-size: 14px;
+    color: rgba(253,250,246,0.7);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .service-list li:last-child { border-bottom: none; }
+
+  .service-list li::before {
+    content: '◇';
+    color: var(--gold);
+    font-size: 9px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* ─── PRICE BLOCK ─── */
+  .price-block {
+    text-align: center;
+    padding: 72px 40px;
+    border: 1px solid rgba(184,154,106,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 120%, rgba(184,154,106,0.1) 0%, transparent 70%);
+  }
+
+  .price-label {
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .price-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 12vw, 130px);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1;
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+
+  .price-main sup {
+    font-size: 0.35em;
+    vertical-align: super;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .price-note {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .price-included {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 12px 28px;
+    background: rgba(184,154,106,0.1);
+    border: 1px solid rgba(184,154,106,0.2);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    position: relative;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 120px 40px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .timeline {
+    margin-top: 64px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(184,154,106,0.2));
+  }
+
+  .timeline-item {
+    padding: 0 0 56px 44px;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--cream);
+  }
+
+  .timeline-time {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── PROMISE ─── */
+  .promise {
+    background: linear-gradient(135deg, #1a1613 0%, #251f1a 100%);
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promise::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px;
+    color: rgba(184,154,106,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .promise-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .promise-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.55;
+    margin-bottom: 48px;
+  }
+
+  .promise-quote em {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  .promise-sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 100px 40px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .cta-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 20px 52px;
+    background: var(--dark);
+    color: var(--gold-light);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(184,154,106,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+  }
+
+  .cta-btn:hover::before { transform: translateX(0); }
+  .cta-btn:hover { color: var(--dark); border-color: var(--gold); }
+
+  .cta-btn span { position: relative; z-index: 1; }
+
+  .cta-contact {
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .cta-contact a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    padding: 48px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(184,154,106,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--warm-white);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .footer-sub {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    margin-top: 32px;
+    font-size: 11px;
+    color: rgba(140,125,114,0.5);
+    line-height: 1.8;
+  }
+
+  /* ─── ORNAMENT ─── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 0.5em;
+    margin: 20px 0;
+    opacity: 0.4;
+  }
+
+  /* ─── ANIMS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE / MOBILE ─── */
+  @media (max-width: 640px) {
+    .highlights { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero { padding: 60px 24px; min-height: 100svh; }
+    .logo-mark { font-size: 9px; margin-bottom: 40px; }
+    .hero-eyebrow { font-size: 9px; }
+    .hero-sub { font-size: 16px; }
+    .letter { padding: 72px 24px; }
+    .letter-text { font-size: 18px; line-height: 1.8; }
+    .package-wrap { padding: 72px 20px; }
+    .date-badge { flex-wrap: wrap; justify-content: center; font-size: 10px; padding: 12px 20px; gap: 10px; }
+    .date-badge .dot { display: none; }
+    .highlight-item { padding: 32px 24px; }
+    .highlight-num { font-size: 40px; }
+    .service-col { padding: 36px 24px; }
+    .service-list li { font-size: 13px; padding: 12px 0; }
+    .price-block { padding: 52px 24px; }
+    .price-main { font-size: clamp(64px, 20vw, 110px); }
+    .price-included { flex-direction: column; gap: 6px; padding: 16px 20px; font-size: 11px; }
+    .timeline-section { padding: 72px 24px; }
+    .timeline-title { font-size: 20px; }
+    .timeline-desc { font-size: 15px; }
+    .promise { padding: 80px 24px; }
+    .promise-quote { font-size: clamp(20px, 5.5vw, 30px); }
+    .promise::before { font-size: 260px; top: -20px; }
+    .cta-section { padding: 72px 24px; }
+    .cta-sub { font-size: 17px; }
+    .cta-btn { display: block; width: 100%; text-align: center; padding: 22px 20px; font-size: 10px; letter-spacing: 0.35em; }
+    .cta-contact { font-size: 14px; margin-top: 32px; }
+    .cta-contact a { font-size: 15px; }
+    footer { padding: 40px 24px; }
+    .footer-note { font-size: 11px; }
+    .section-title { font-size: clamp(30px, 8vw, 46px); }
+  }
+
+  @media (hover: none) {
+    .cta-btn::before { display: none; }
+    .cta-btn:active { background: var(--gold); color: var(--dark); }
+    .highlight-item:hover { background: var(--dark); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="logo-mark">Weddings by Frames</div>
+  <p class="hero-eyebrow">Ihr persönliches Angebot · Dezember 2026</p>
+  <h1 class="hero-title">Euer Tag.<br><em>Für immer.</em></h1>
+  <p class="hero-sub">Foto & Film — handgefertigt für Menschen, die echte Momente lieben.</p>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ═══ LETTER ═══ -->
+<section class="letter">
+  <span class="section-label reveal">An das Brautpaar</span>
+  <p class="letter-text reveal">
+    Ihr habt euch entschieden. Füreinander, für diesen Tag, für ein gemeinsames Leben.
+    <br><br>
+    Wir sind hier, um genau das festzuhalten — nicht das Perfekte, sondern das <em>Echte</em>.
+    Den Blick, bevor jemand „Ja" sagt. Das Lachen in einer unerwarteten Sekunde.
+    Die Berührung, die keine Kamera bestellen kann.
+    <br><br>
+    Euer <strong>04. Dezember</strong> verdient mehr als schöne Bilder.
+    Er verdient Erinnerungen, die in 30 Jahren noch genauso fühlen wie heute.
+  </p>
+</section>
+
+<!-- ═══ PACKAGE ═══ -->
+<section class="package-wrap">
+  <div class="package-inner">
+
+    <div class="package-header reveal">
+      <p style="font-size:10px;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;">Das Paket</p>
+      <h2 class="package-title">Euer <em>persönliches</em><br>Hochzeitspaket</h2>
+      <div class="date-badge">
+        <span class="dot"></span>
+        Freitag, 04. Dezember 2026
+        <span class="dot"></span>
+        12:00 – 17:15 Uhr
+        <span class="dot"></span>
+        5 Stunden vor Ort
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <div class="highlights reveal">
+      <div class="highlight-item">
+        <span class="highlight-icon">📸</span>
+        <div class="highlight-num">200+</div>
+        <div class="highlight-label">Bearbeitete Bilder</div>
+        <div class="highlight-desc">Ausgewählt, retuschiert, unvergesslich</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon">🎬</span>
+        <div class="highlight-num">5–7</div>
+        <div class="highlight-label">Minuten Highlightfilm</div>
+        <div class="highlight-desc">Euer Tag als cineastisches Erlebnis</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon">👁</span>
+        <div class="highlight-num">2</div>
+        <div class="highlight-label">Shooter</div>
+        <div class="highlight-desc">Kein Moment, der verloren geht</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon">🎵</span>
+        <div class="highlight-num">∞</div>
+        <div class="highlight-label">Lizenzierte Musik</div>
+        <div class="highlight-desc">Der perfekte Soundtrack für euren Film</div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services-grid reveal">
+      <div class="service-col">
+        <div class="service-col-title">Fotografie</div>
+        <ul class="service-list">
+          <li>Vorbereitung & persönliche Kommunikation</li>
+          <li>Anfahrt & Logistik</li>
+          <li>Backup-Equipment — keine Kompromisse</li>
+          <li>Shooting vor Ort (5 Stunden)</li>
+          <li>Auswahl & professionelle Farbkorrektur</li>
+          <li>Individuelle Retusche</li>
+          <li>Export & sichere digitale Bereitstellung</li>
+        </ul>
+      </div>
+      <div class="service-col">
+        <div class="service-col-title">Videografie</div>
+        <ul class="service-list">
+          <li>Vorbereitung & persönliche Kommunikation</li>
+          <li>Anfahrt & Logistik</li>
+          <li>Mehrkamerasystem — jede Perspektive</li>
+          <li>Shooting vor Ort (5 Stunden)</li>
+          <li>Auswahl & Farbkorrektur</li>
+          <li>Cineastischer Videoschnitt</li>
+          <li>Color Grading & Retusche</li>
+          <li>Lizenzierte Musik</li>
+          <li>Rendering & Delivery</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRICE -->
+    <div class="price-block reveal">
+      <p class="price-label">Investition</p>
+      <div class="price-main"><sup>€</sup>2.200</div>
+      <p class="price-note">Netto · alles inklusive · keine versteckten Kosten</p>
+      <div class="price-included">
+        <span>✓</span> Foto & Video · 2 Shooter · Komplettpaket
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section class="timeline-section">
+  <span class="section-label reveal">Euer Tag, Schritt für Schritt</span>
+  <h2 class="section-title reveal">Wie wir <em>arbeiten</em></h2>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-time">Vor dem Tag</div>
+      <div class="timeline-title">Kennenlernen & Vorbereitung</div>
+      <div class="timeline-desc">Wir lernen euch kennen — eure Geschichte, eure Wünsche, eure Momente, die zählen. 2–3 Stunden Kommunikation, damit am Tag nichts dem Zufall überlassen ist.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time">12:00 Uhr</div>
+      <div class="timeline-title">Ankunft & Getting Ready</div>
+      <div class="timeline-desc">Wir sind da, bevor es losgeht. Der Aufregung, der Vorfreude, dem echten Anfang — wir verpassen nichts.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time">5 Stunden vor Ort</div>
+      <div class="timeline-title">Der Tag entfaltet sich</div>
+      <div class="timeline-desc">Zwei Shooter, zwei Perspektiven, ein Ziel: jeden echten Moment einzufangen. Fotos. Video. Gleichzeitig. Lückenlos.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time">17:15 Uhr</div>
+      <div class="timeline-title">Wrap — und wir fangen an</div>
+      <div class="timeline-desc">Während ihr feiert, beginnen wir. Auswahl, Farbkorrektur, Schnitt. Bis zu 20 Stunden Nachbearbeitung für euer Material.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time">Danach</div>
+      <div class="timeline-title">Lieferung: 200+ Bilder & Highlightfilm</div>
+      <div class="timeline-desc">Sicher übermittelt. Für immer euer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROMISE ═══ -->
+<section class="promise">
+  <div class="promise-inner">
+    <div class="ornament reveal">✦ ✦ ✦</div>
+    <p class="promise-quote reveal">
+      „Hochzeitsfotos und -videos sind nicht dazu da,<br>
+      euren Tag zu dokumentieren.<br>
+      Sie sind dazu da, <em>das Gefühl zurückzubringen</em> —<br>
+      jedes Mal, wenn ihr sie anschaut."
+    </p>
+    <div class="promise-sig reveal">Weddings by Frames</div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <span class="section-label reveal">Der nächste Schritt</span>
+  <h2 class="cta-title reveal">Bereit, <em>Ja</em> zu sagen?</h2>
+  <p class="cta-sub reveal">
+    Dieses Paket ist auf euren Tag zugeschnitten.<br>
+    Sichert euch euren Termin — bevor es jemand anderes tut.
+  </p>
+  <a href="mailto:info@frames-studio.de?subject=Hochzeit%2004.12.2026%20%E2%80%93%20Wir%20sagen%20Ja!&body=Liebes%20Weddings%20by%20Frames%20Team%2C%0A%0Awir%20haben%20euer%20Angebot%20gesehen%20und%20m%C3%B6chten%20euren%20Termin%20am%2004.12.2026%20gerne%20buchen.%0A%0AUnser%20Name%3A%20%0ATelefonnummer%3A%20%0A%0AWir%20freuen%20uns%20auf%20euch!%0A%0AHerzliche%20Gr%C3%BC%C3%9Fe" class="cta-btn reveal">
+    <span>✉&nbsp;&nbsp;Ja — wir sind dabei!</span>
+  </a>
+  <p class="cta-contact reveal">
+    Oder schreibt uns direkt:<br>
+    <a href="mailto:info@frames-studio.de">info@frames-studio.de</a>
+  </p>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">Weddings by Frames</div>
+  <div class="footer-sub">Hochzeitsfotografie & Videografie</div>
+  <p class="footer-note">
+    Angebot gültig für den 04. Dezember 2026 · Alle Preise netto zzgl. gesetzlicher MwSt.<br>
+    Dieses Angebot wurde persönlich für euch erstellt.
+  </p>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
